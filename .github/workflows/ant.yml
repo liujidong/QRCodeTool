@@ -1,0 +1,53 @@
+# This workflow will build a Java project with Ant
+# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-java-with-ant
+
+name: Java CI
+
+on:
+  push:
+    branches: [ "master" ]
+  pull_request:
+    branches: [ "master" ]
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+    - name: Set up JDK 8
+      uses: actions/setup-java@v4
+      with:
+        java-version: '8'
+        distribution: 'temurin'
+    - name: Compile and package
+      run: |
+          mkdir -p dist/classes
+          javac -encoding UTF-8 -source 8 -target 8 -cp "lib/*" -d dist/classes $(find src -name "*.java")
+          cat > dist/MANIFEST.MF <<'EOF'
+          Manifest-Version: 1.0
+          Main-Class: MainFrame
+          Class-Path: lib/Qrcode_A.jar lib/qrcode_B.jar lib/zxing3.2.1.jar
+          EOF
+          jar cfm dist/QRCodeTool.jar dist/MANIFEST.MF -C dist/classes .
+          rm -rf dist/classes dist/MANIFEST.MF
+          mkdir -p dist/lib
+          cp lib/*.jar dist/lib/
+          cp README.md dist/
+          printf '@echo off\r\ncd /d "%%~dp0"\r\nstart "" javaw -jar QRCodeTool.jar\r\n' > dist/run.bat
+          cd dist
+          zip -r "../QRCodeTool-${GITHUB_REF_NAME}.zip" .
+
+    - name: Upload artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: QRCodeTool-package
+        path: QRCodeTool-*.zip
+
+    - name: Attach to Release
+      if: startsWith(github.ref, 'refs/tags/')
+      uses: softprops/action-gh-release@v2
+      with:
+        files: QRCodeTool-*.zip
+        generate_release_notes: true
