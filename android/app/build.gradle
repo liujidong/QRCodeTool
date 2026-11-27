@@ -1,0 +1,55 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.liujidong.qrcodetool'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.liujidong.qrcodetool"
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName "1.0.0"
+    }
+
+    signingConfigs {
+        release {
+            // 开源演示项目：密钥库随仓库提交，缺失时回退 debug 签名，构建不中断
+            def ksFile = file('qrcodetool-release.jks')
+            if (ksFile.exists()) {
+                storeFile ksFile
+                storePassword 'qrcodetool'
+                keyAlias 'qrcodetool'
+                keyPassword 'qrcodetool'
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            signingConfig file('qrcodetool-release.jks').exists()
+                    ? signingConfigs.release : signingConfigs.debug
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        abortOnError false
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.9.0'
+    implementation 'androidx.viewpager2:viewpager2:1.0.0'
+    implementation 'com.google.zxing:core:3.5.3'
+}

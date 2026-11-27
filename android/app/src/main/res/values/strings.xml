@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">二维码工具</string>
+    <string name="title_toolbar">二维码工具 2.5</string>
+
+    <string name="tab_generate">文本转二维码</string>
+    <string name="tab_decode">识别二维码</string>
+    <string name="tab_base64">图片转 Base64</string>
+
+    <string name="hint_input">输入要生成二维码的文本或网址</string>
+    <string name="check_trim">是否去掉空白</string>
+    <string name="button_generate">生成二维码</string>
+    <string name="hint_generate_flow">生成后自动跳到「识别二维码」页，可保存到手机</string>
+
+    <string name="check_logo">中间是否有LOGO</string>
+    <string name="button_pick_qr">打开二维码图片</string>
+    <string name="button_from_clipboard">来自剪切板</string>
+    <string name="button_save">保存二维码</string>
+    <string name="hint_preview_empty">选择一张二维码图片，或先在首页生成二维码</string>
+    <string name="desc_qr_preview">二维码预览</string>
+
+    <string name="button_pick_image">打开图片</string>
+    <string name="button_copy">复制</string>
+    <string name="hint_base64">data:image/png;base64,...</string>
+
+    <string name="toast_input_empty">请输入要生成二维码的内容</string>
+    <string name="toast_generate_failed">二维码生成失败，内容可能过长</string>
+    <string name="toast_decoding">正在识别…</string>
+    <string name="toast_decode_ok">识别成功，已回填到首页</string>
+    <string name="toast_decode_failed">未识别到二维码，可切换「中间是否有LOGO」后重试</string>
+    <string name="toast_read_failed">读取图片失败</string>
+    <string name="toast_save_ok">二维码已保存</string>
+    <string name="toast_save_failed">保存失败，请换个目录重试</string>
+    <string name="toast_clipboard_empty">剪切板为空</string>
+    <string name="toast_clipboard_no_image">剪切板里没有图片</string>
+    <string name="toast_copy_ok">已复制到剪切板</string>
+    <string name="toast_nothing_to_copy">还没有可复制的内容</string>
+</resources>
