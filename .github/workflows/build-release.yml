@@ -1,14 +1,16 @@
-# This workflow will build a Java project with Ant
-# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-java-with-ant
-
-name: Java CI
+name: Build and Release
 
 on:
+  workflow_dispatch:
   push:
     branches: [ "master" ]
+    tags:
+      - 'v*'
   pull_request:
     branches: [ "master" ]
 
+permissions:
+  contents: write
 jobs:
   build:
 
@@ -35,7 +37,6 @@ jobs:
           mkdir -p dist/lib
           cp lib/*.jar dist/lib/
           cp README.md dist/
-          printf '@echo off\r\ncd /d "%%~dp0"\r\nstart "" javaw -jar QRCodeTool.jar\r\n' > dist/run.bat
           cd dist
           zip -r "../QRCodeTool-${GITHUB_REF_NAME}.zip" .
 
